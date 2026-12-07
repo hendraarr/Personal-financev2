@@ -1,0 +1,26 @@
+/* Fase 4 — wadah popup liquid + peluncur transaksi. Perilaku gerak ada di assets/js/popup.js.
+   Desain isi popup (kartu .txs) tetap dari popup.css (Akun 3). */
+.pop{position:fixed;inset:0;z-index:8;display:none;overscroll-behavior:contain}.pop.on{display:block}
+.pop-scrim{position:absolute;inset:0;background:rgba(6,78,59,.38);opacity:0;touch-action:none}
+[data-theme=dark] .pop-scrim{background:rgba(0,0,0,.6)}
+.pop-liq{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.pop.rest .pop-liq{display:none}
+.pop-liq .c3{fill:#064e3b}.pop-liq .c2{fill:#059669}.pop-liq .c1,.pop-liq .d1,.pop-liq .d3{fill:#bef264}.pop-liq .d2{fill:#059669}
+[data-theme=dark] .pop-liq .c3{fill:#0a3a2c}[data-theme=dark] .pop-liq .c1,[data-theme=dark] .pop-liq .d1,[data-theme=dark] .pop-liq .d3{fill:#a3e635}
+.pop-shadow{position:absolute;border-radius:28px;box-shadow:0 24px 70px #06402f40,0 6px 18px #06402f24;opacity:0;pointer-events:none}.pop.rest .pop-shadow{opacity:1}
+.pop-stage{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;pointer-events:none;
+ padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.pop-stage>.txs{pointer-events:auto;position:relative;margin:0;width:min(560px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;box-shadow:none;transform-origin:50% 62%;will-change:transform,border-radius,clip-path}
+.pop.rest .pop-stage>.txs{will-change:auto}
+.txs>h3{padding-right:46px}
+.pop-x{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;padding:0;border:0;border-radius:14px 14px 14px 7px;background:var(--sec);color:var(--em2);display:grid;place-items:center;cursor:pointer}
+.pop-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}.pop-x:focus-visible{outline:3px solid var(--lime2);outline-offset:2px}
+body.pop-open{overflow:hidden}body.pop-open .lq-rip{z-index:9}
+/* peluncur di halaman Tambah > Transaksi */
+.txl{padding:20px 18px 22px;border-radius:28px}.txl h3{margin-bottom:4px}
+.txl-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.txl-b{-webkit-appearance:none;appearance:none;text-align:left;font:inherit;color:var(--txt);background:var(--field);border:1.5px solid var(--fl);border-radius:22px 22px 22px 10px;padding:14px;display:flex;flex-direction:column;cursor:pointer;transition:border-color .15s,transform .15s}
+.txl-b:hover{border-color:var(--em)}.txl-b:active{transform:scale(.98)}.txl-b:focus-visible{outline:3px solid var(--lime2);outline-offset:2px}
+.txl-b .txi{margin-bottom:10px}.txl-t b,.txl-t small{display:block}.txl-t b{font-size:15px}.txl-t small{font-size:12px;margin-top:1px}
+.txl-b.in .txi{background:var(--lime);color:#0a2e22}.txl-b.out .txi{background:var(--dbg);color:var(--dtx)}.txl-b.tr .txi{background:var(--sec);color:var(--em2)}
+.txl-b.tr{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}.txl-b.tr .txi{margin:0}
+@media(min-width:620px){.txl-g{grid-template-columns:repeat(3,minmax(0,1fr))}.txl-b.tr{grid-column:auto;flex-direction:column;align-items:flex-start;gap:0}.txl-b.tr .txi{margin-bottom:10px}}

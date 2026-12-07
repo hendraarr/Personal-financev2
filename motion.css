@@ -1,0 +1,34 @@
+/* Fase 7 (Akun 7): animated balance + microinteraction. Satu bahasa gerak: spring EZ (.3,1.35,.4,1), keluar EO (.2,.9,.25,1). Hover hanya pointer halus. */
+#hBal,#hM,#hW,#hE{font-variant-numeric:tabular-nums;transition:color .35s;transform-origin:left center}
+.mo-up{color:var(--em)!important}.mo-dn{color:var(--neg)!important}
+.hero .mo-up{color:#bef264!important;text-shadow:0 0 22px #bef26488}.hero .mo-dn{color:#fda4af!important;text-shadow:0 0 22px #fda4af77}
+.mo-delta{position:absolute;right:0;top:-4px;z-index:2;padding:3px 10px;border-radius:999px;font:700 12px/1.4 inherit;font-variant-numeric:tabular-nums;pointer-events:none;white-space:nowrap}
+.mo-delta.up{background:var(--lime);color:var(--deep)}.mo-delta.dn{background:#fda4af;color:#7f1d2e}
+.mo-ring{position:absolute;border-radius:50%;pointer-events:none;opacity:0}
+/* tekan / ripple */
+.mo-r{position:relative;overflow:hidden}
+.mo-rip{position:absolute;pointer-events:none;background:currentColor;opacity:.22;border-radius:46% 54% 50% 50%/55% 45% 55% 45%}
+.btn,.seg button,.hrs button,.txl-b,.nav button,.txx-chips button,.txx-ed{transition:transform .5s cubic-bezier(.3,1.35,.4,1),background .2s,box-shadow .3s,color .2s;-webkit-tap-highlight-color:transparent}
+.btn:active,.seg button:active,.hrs button:active,.txl-b:active,.txx-chips button:active{transform:scale(.94,.9);transition-duration:.12s}
+.nav button:active{transform:scale(.9,.86);transition-duration:.12s}
+.nav button svg{transition:transform .55s cubic-bezier(.3,1.35,.4,1)}
+/* input / dropdown */
+input,select,textarea{transition:border-color .25s,box-shadow .5s cubic-bezier(.3,1.35,.4,1),background .25s}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px #05966926;outline:0}
+.field label{transition:color .3s,transform .5s cubic-bezier(.3,1.35,.4,1);transform-origin:left}
+.field:focus-within>label{color:var(--em);transform:translateX(3px)}
+/* kartu transaksi */
+.order{transition:transform .5s cubic-bezier(.3,1.35,.4,1),box-shadow .3s}
+.order:active{transform:scale(.985)}
+.hgrid>*{transition:transform .5s cubic-bezier(.3,1.35,.4,1),box-shadow .3s}.hgrid>*:active{transform:scale(.975,.96)}
+@media (hover:hover) and (pointer:fine){
+ .btn:hover,.txl-b:hover,.txx-ed:hover{transform:translateY(-2px);box-shadow:0 8px 18px #05966933}
+ .seg button:hover,.hrs button:hover,.txx-chips button:hover{transform:translateY(-1px)}
+ .nav button:hover svg{transform:translateY(-3px) rotate(-7deg) scale(1.1)}
+ .order:hover{transform:translateY(-2px);box-shadow:0 10px 24px #0596691f}
+ .hgrid>*:hover{transform:translateY(-3px)}
+ .btn:hover:active,.txl-b:hover:active{transform:scale(.94,.9)}
+}
+.btn[disabled]{position:relative;overflow:hidden;cursor:progress;opacity:.9}
+.btn[disabled]::before{content:"";position:absolute;left:-30%;top:-60%;width:160%;height:220%;background:linear-gradient(100deg,transparent 30%,#34d39966 50%,transparent 70%);border-radius:45% 55% 50% 50%;animation:fbw 1.1s ease-in-out infinite;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.btn,.seg button,.nav button,.order,.hgrid>*{transition:none!important}.mo-delta,.mo-ring{display:none}}

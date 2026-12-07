@@ -1,0 +1,47 @@
+/* Fase 3 — Redesain visual form transaksi (Pemasukan / Pengeluaran). Hanya gaya; ID, class JS, dan logika tidak diubah.
+   Lingkup: #f-expense (kartu .txs). Form Transfer ikut mendapat gaya field yang sama agar satu kartu tetap konsisten. */
+.txs{padding:20px 18px 22px;border-radius:28px;box-shadow:0 14px 40px var(--panel-sh)}
+.txs>h3{font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 4px;letter-spacing:0}
+.txs .seg{background:var(--sec);margin:10px 0 18px}
+/* header form */
+.txh{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.txh b{display:block;font-size:19px;letter-spacing:-.02em}.txh small{display:block;margin-top:2px;font-size:12.5px}
+.txi{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:16px 16px 16px 8px}
+.txi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.txh.in .txi{background:var(--lime);color:#0a2e22}
+.txh.out .txi{background:var(--dbg);color:var(--dtx)}
+/* nominal besar */
+.field.amt{margin:0 0 6px;padding:14px 16px 16px;border-radius:22px;background:var(--mint);border:1px solid var(--line)}
+.field.amt label{margin-bottom:2px}
+.amtw{display:flex;align-items:baseline;gap:8px}
+.amtw span{font-size:20px;font-weight:800;color:var(--muted)}
+.field.amt input{height:52px;padding:0;border:0;background:transparent;box-shadow:none;border-radius:0;font-size:30px!important;font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:var(--deep)}
+[data-theme=dark] .field.amt input{color:var(--txt)}
+.field.amt input::placeholder{color:#a9c4b6}
+.field.amt:focus-within{border-color:var(--em);box-shadow:0 0 0 4px #05966929}
+.txh.out~.field.amt input{color:var(--dtx)}
+#formE .field.amt input{color:var(--neg)}
+/* label berikon + field */
+.txs .field{margin:14px 0}
+.txs label{display:flex;align-items:center;gap:7px;margin:0 0 7px;font-size:12.5px}
+.li{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:8px;background:var(--sec);color:var(--em2);flex:none}
+.li svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.txs input:not(.num),.txs select{height:50px;border-radius:16px;background:var(--field)}
+.txs select{-webkit-appearance:none;appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23059669' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px}
+.txs input::placeholder{color:#9db8aa}
+.txs .row{gap:10px}
+.txs .row .btn{width:50px;height:50px;padding:0;flex:none;border-radius:16px;font-size:22px;line-height:1;display:grid;place-items:center}
+/* tombol simpan */
+.txs form>.btn.full{margin-top:20px;height:54px;padding:0;font-size:15px;letter-spacing:.04em;box-shadow:0 8px 20px #05966933}
+#formE>.btn.full{background:var(--deep);color:#fff;box-shadow:0 8px 20px #064e3b33}
+[data-theme=dark] #formE>.btn.full{background:var(--em);color:var(--onb)}
+.txs form>.btn.full:active{transform:scale(.99)}
+/* tablet & desktop: dua kolom rapi, kartu tidak melebar berlebihan */
+@media(min-width:620px){
+ .txs{padding:26px 28px 28px}
+ #formI,#formE{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+ #formI[style*="none"],#formE[style*="none"]{display:none}
+ #formI>.txh,#formI>.amt,#formI>.btn,#formE>.txh,#formE>.amt,#formE>.btn{grid-column:1/-1}
+ #formI>.field:last-of-type,#formE>.field:last-of-type{grid-column:1/-1}
+}
+@media(max-width:360px){.txs{padding:16px 14px 18px}.field.amt input{font-size:26px!important}.txi{width:40px;height:40px}}

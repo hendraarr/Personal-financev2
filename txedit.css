@@ -1,0 +1,34 @@
+/* Fase 5 (Akun 5): Add & Edit transaksi. Identitas warna, micro-animation, feedback kirim, transisi edit. */
+:root{--txa:#059669;--txa2:#bef264;--txd:#064e3b;--txp:#bef264;--txon:#064e3b}
+html[data-tx=expense]{--txa:#e0434f;--txa2:#fda4af;--txd:#7f1d2e;--txp:#f43f5e;--txon:#fff}
+html[data-tx=expense] .pop-liq .c1,html[data-tx=expense] .pop-liq .d1,html[data-tx=expense] .pop-liq .d3{fill:#fda4af}
+html[data-tx=expense] .pop-liq .c2,html[data-tx=expense] .pop-liq .d2{fill:#f43f5e}
+html[data-tx=expense] .pop-liq .c3{fill:#7f1d2e}
+/* transisi antar-input: field aktif terangkat, lainnya meredup, garis cairan tumbuh */
+#f-expense .txf .field{position:relative;transition:transform .55s cubic-bezier(.3,1.35,.4,1),opacity .35s}
+#f-expense .txf:focus-within .field:not(:focus-within){opacity:.6}
+#f-expense .txf .field:focus-within{transform:translateY(-2px) scale(1.012)}
+#f-expense .txf .field::after{content:"";position:absolute;left:8px;right:8px;bottom:-5px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--txd),var(--txa),var(--txa2));transform:scaleX(0);transform-origin:left;transition:transform .65s cubic-bezier(.3,1.35,.4,1);pointer-events:none}
+#f-expense .txf .field:focus-within::after{transform:scaleX(1)}
+#f-expense .amtw{position:relative;overflow:hidden}
+.txx-prev{min-height:18px;margin:8px 4px 0;font:600 13px/1.2 inherit;color:var(--txa);font-variant-numeric:tabular-nums}
+.txx-rip{position:absolute;border-radius:50%;pointer-events:none;background:var(--txa);opacity:.35}
+/* chip kategori/dompet dengan pil cairan */
+.txx-chips{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.txx-chips:empty{display:none}
+.txx-chips button{position:relative;z-index:1;overflow:hidden;border:1.5px solid var(--line);background:var(--field);color:var(--txt);border-radius:999px;padding:8px 14px;font:600 14px/1 inherit;cursor:pointer;transition:color .25s,border-color .25s}
+.txx-chips button.on{color:var(--txon);border-color:transparent;background:transparent}
+.txx-pill{position:absolute;left:0;top:0;border-radius:999px;background:var(--txp);pointer-events:none;opacity:0;z-index:0;will-change:transform,width,height}
+/* edit */
+.txx-edit{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 12px;border-radius:14px;background:var(--mint);font-size:13px;transform-origin:left center}
+.txx-edit span{background:var(--txp);color:var(--txon);border-radius:999px;padding:3px 10px;font-weight:700;font-size:11px;letter-spacing:.8px}
+.txx-ed{background:var(--mint2);color:var(--deep);margin-right:6px}
+.txx-lift{opacity:.4;transform:scale(.985);transition:opacity .4s,transform .5s cubic-bezier(.3,1.35,.4,1)}
+.txx-ghost{position:fixed;z-index:50;margin:0;pointer-events:none;box-sizing:border-box;background:var(--panel);box-shadow:0 12px 30px #05966940;transform-origin:center}
+/* feedback kirim */
+.txx-ok{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:color-mix(in srgb,var(--panel) 90%,transparent);border-radius:inherit}
+.txx-ok svg{width:104px;height:104px;overflow:visible}
+.txx-ok .ring{fill:var(--txp)}
+.txx-ok .mk{fill:none;stroke:var(--txon);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .4s ease-out .22s}
+.txx-ok.go .mk{stroke-dashoffset:0}
+.txx-ok b{font-size:22px;color:var(--txa);font-variant-numeric:tabular-nums}
