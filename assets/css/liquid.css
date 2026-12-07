@@ -1,0 +1,20 @@
+/* Geometric liquid system — visuals. Behavior lives in assets/js/liquid.js.
+   Everything ambient is gated by html.lq-on (off for prefers-reduced-motion or the Pengaturan toggle). */
+.lq-ov{position:fixed;inset:0;z-index:4;pointer-events:none;display:none;contain:layout paint}.lq-ov svg{width:100%;height:100%;display:block}
+.lq-ov .c1,.lq-ov circle{fill:#a3e635}.lq-ov .c2{fill:#059669}.lq-ov .c3{fill:#064e3b}
+[data-theme=dark] .lq-ov .c3{fill:#0a3a2c}
+@media(min-width:1000px){.lq-ov{left:248px}}
+.lq-pill{position:absolute;z-index:0;pointer-events:none;background:var(--lime);border-radius:22px;left:0;top:0;width:0;height:0}
+.lq-on .nav button{position:relative;z-index:1}.lq-on .nav button.on{background:transparent}
+.lq-rip{position:fixed;z-index:6;width:44px;height:44px;margin:-22px 0 0 -22px;background:var(--em);border-radius:50%;pointer-events:none;opacity:0}
+@keyframes lq-a{0%,100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%;transform:translate(0,0) rotate(0)}33%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%;transform:translate(10px,-8px) rotate(60deg)}66%{border-radius:50% 50% 33% 67%/55% 27% 73% 45%;transform:translate(-8px,6px) rotate(120deg)}}
+@keyframes lq-b{0%,100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}50%{border-radius:30% 70% 60% 40%/45% 55% 45% 55%}}
+@keyframes lq-m{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.05,.97) rotate(3deg)}}
+.lq-on .hero::before{animation:lq-a 15s ease-in-out infinite}
+.lq-on .hero::after{content:"";position:absolute;right:-26px;top:-34px;width:96px;height:96px;background:var(--lime);opacity:.85;animation:lq-a 19s ease-in-out infinite reverse}
+.lq-on .kpi.wide{position:relative;overflow:hidden}.lq-on .kpi.wide>*{position:relative}
+.lq-on .kpi.wide::after{content:"";position:absolute;right:-20px;bottom:-26px;width:90px;height:90px;background:var(--lime);opacity:.16;animation:lq-a 17s ease-in-out infinite}
+.lq-on .hgrid .card:nth-child(-n+2)::after{animation:lq-b 12s ease-in-out infinite}
+.lq-on .eg{animation:lq-b 8s ease-in-out infinite}
+.lq-on .ill .m{transform-box:fill-box;transform-origin:center;animation:lq-m 9s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.lq-ov,.lq-rip{display:none!important}}
